@@ -1,10 +1,9 @@
-import Hero from "@/features/home/components/Hero";
+import Home from "@/features/home/components/Home";
 
-
-export default function Home() {
+export default function HomePage() {
   return (
     <main className="flex-1 bg-background">
-      <Hero />
+      <Home />
     </main>
   );
 }
