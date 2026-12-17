@@ -3,8 +3,8 @@ import Hero from "@/features/home/components/Hero";
 
 export default function Home() {
   return (
-    <div className="h-screen bg-background">
+    <main className="flex-1 bg-background">
       <Hero />
-    </div>
+    </main>
   );
 }
