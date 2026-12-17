@@ -65,13 +65,18 @@ function DesktopNavLinks() {
                         aria-current={isActive ? "page" : undefined}
                         aria-label={item.label}
                         className={cn(
-                            "rounded-lg px-3 py-1.5 text-sm font-medium transition-colors",
+                            "relative rounded-lg px-3 py-1.5 text-sm font-medium transition-colors",
+                            "after:absolute after:bottom-1 after:left-1/2 after:h-0.5",
+                            "after:-translate-x-1/2 after:rounded-full after:bg-primary",
+                            "after:transition-all after:duration-300 after:ease-out",
                             isActive
-                                ? "bg-accent text-accent-foreground"
-                                : "text-muted-foreground hover:bg-muted/70 hover:text-foreground"
+                                ? "bg-accent text-accent-foreground after:w-1/2"
+                                : "text-muted-foreground hover:bg-muted/70 hover:text-foreground after:w-0 hover:after:w-1/2"
                         )}
                     >
                         {item.label}
+                        {/* {isActive && <span className="absolute bottom-1 left-0 right-0 h-0.5 w-full bg-primary"></span>}
+                        {!isActive && <span className="absolute bottom-1 left-0 right-0 h-0.5 w-0 duration-200 transition-all group-hover:w-full group-hover:bg-primary"></span>} */}
                     </Link>
                 );
             })}
