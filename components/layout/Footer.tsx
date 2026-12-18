@@ -1,3 +1,6 @@
+"use cache"
+import { cacheLife } from "next/cache";
+
 import Link from "next/link";
 
 import { ParloLogoMark } from "@/components/layout/ParloLogoMark";
@@ -39,7 +42,8 @@ const FOOTER_GROUPS: readonly FooterGroup[] = [
     },
 ];
 
-const Footer = () => {
+const Footer = async () => {
+    cacheLife("max");
     const currentYear = new Date().getFullYear();
 
     return (
