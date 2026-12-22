@@ -1,8 +1,9 @@
+import LoginForm from '@/features/auth/components/LoginForm'
 import React from 'react'
 
 const page = () => {
     return (
-        <div>page</div>
+        <LoginForm />
     )
 }
 
