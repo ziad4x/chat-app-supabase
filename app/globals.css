@@ -265,3 +265,70 @@
     color: #111310;
   }
 }
+
+/* ========================================
+   AUTH SHELL — AMBIENT CURTAIN MOTION
+======================================== */
+
+@keyframes auth-curtain-left {
+
+  0%,
+  100% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: translate3d(3.5%, 2%, 0) scale(1.06);
+    opacity: 0.9;
+  }
+}
+
+@keyframes auth-curtain-right {
+
+  0%,
+  100% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: translate3d(-4%, 2.5%, 0) scale(1.07);
+    opacity: 0.88;
+  }
+}
+
+@keyframes auth-rim-pulse {
+
+  0%,
+  100% {
+    opacity: 0.85;
+    transform: translate3d(0%, 0%, 0) scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translate3d(0%, 2%, 0) scale(1.08);
+  }
+}
+
+.animate-auth-curtain-left {
+  animation: auth-curtain-left 12s ease-in-out infinite;
+}
+
+.animate-auth-curtain-right {
+  animation: auth-curtain-right 16s ease-in-out infinite;
+}
+
+.animate-auth-rim-pulse {
+  animation: auth-rim-pulse 9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .animate-auth-curtain-left,
+  .animate-auth-curtain-right,
+  .animate-auth-rim-pulse {
+    animation: none;
+  }
+}
