@@ -19,8 +19,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { loginSchema } from "@/features/auth/schemas/auth.schema";
+import { login } from "@/features/auth/services/auth.service";
 import type { LoginFormData } from "@/features/auth/types/auth.type";
-import { createClient } from "@/lib/supabase/client";
 
 const LoginForm = () => {
     const router = useRouter();
@@ -60,21 +60,16 @@ const LoginForm = () => {
         }
 
         try {
-            const supabase = createClient();
-            const { error } = await supabase.auth.signInWithPassword({
-                email: parsed.data.email,
-                password: parsed.data.password,
-            });
-
-            if (error) {
-                setAuthError(error.message);
-                return;
-            }
+            await login(parsed.data);
 
             router.push("/");
             router.refresh();
-        } catch {
-            setAuthError("Something went wrong. Please try again.");
+        } catch (error) {
+            setAuthError(
+                error instanceof Error
+                    ? error.message
+                    : "Something went wrong. Please try again."
+            );
         }
     };
 
