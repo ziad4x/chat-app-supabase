@@ -23,6 +23,7 @@ import { Separator } from "@/components/ui/separator";
 import { signUpSchema } from "@/features/auth/schemas/auth.schema";
 import { signUp } from "@/features/auth/services/auth.service";
 import type { SignupFormData } from "@/features/auth/types/auth.type";
+import useAuthStore from "../store/auth.store";
 
 const SignUpForm = () => {
     const router = useRouter();
@@ -30,7 +31,7 @@ const SignUpForm = () => {
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
     const [authError, setAuthError] = useState<string | null>(null);
     const [successMessage, setSuccessMessage] = useState<string | null>(null);
-
+    const { setEmail } = useAuthStore();
     const {
         register,
         handleSubmit,
@@ -81,15 +82,16 @@ const SignUpForm = () => {
         try {
             const data = await signUp(parsed.data);
 
-            if (data.session) {
-                router.push("/");
-                router.refresh();
-                return;
-            }
+            // if (data.session) {
 
+            //     router.refresh();
+            //     return;
+            // }
+            setEmail(values.email)
             setSuccessMessage(
                 "Account created! Check your email to confirm your address, then sign in."
             );
+            router.push("/email-verify")
         } catch (error) {
             setAuthError(
                 error instanceof Error
