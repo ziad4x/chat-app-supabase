@@ -25,8 +25,22 @@ const loginSchema = z.object({
     password: z.string()
         .min(1, "Password is required"),
 })
+const OTP_LENGTH = 6;
+
+const emailVerifySchema = z.string()
+    .trim()
+    .min(1, "Please enter the verification code")
+    .length(OTP_LENGTH, `Please enter all ${OTP_LENGTH} digits`)
+    .regex(/^\d+$/, "Verification code must contain only digits")
+
+const otpFormSchema = z.object({
+    otp: emailVerifySchema,
+})
 
 export {
+    OTP_LENGTH,
     signUpSchema,
     loginSchema,
+    emailVerifySchema,
+    otpFormSchema,
 }
